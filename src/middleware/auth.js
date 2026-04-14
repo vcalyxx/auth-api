@@ -12,7 +12,7 @@ const authenticate = (req, res, next) => {
 
   try {
     const payload = verifyAccessToken(token);
-    req.user = { id: payload.sub, email: payload.email };
+    req.user = { id: payload.sub, email: payload.email, role: payload.role };
     next();
   } catch {
     next(new ApiError(401, 'Invalid or expired access token'));
